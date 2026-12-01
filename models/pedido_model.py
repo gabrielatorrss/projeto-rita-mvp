@@ -1,18 +1,12 @@
-# RN05 - Peso máximo que um pedido pode ter
-CAPACIDADE_MAXIMA = 2000  # em quilos (o caminhão leva até 2 toneladas)
-
-# RN03 - Parte do frete que fica com a RITA
-TAXA_RITA = 0.10  # 0.10 é o mesmo que 10%
-
-# Cargas que podem ser escolhidas no cadastro
-TIPOS_CARGA = ("hortaliças", "frutas", "mandioca", "grãos", "outro")
-
 # RN01 - Tabela de veículos: (peso até, nome do veículo, preço por km)
 FAIXAS_VEICULO = (
     (500, "Pequeno", 1.50),
     (1500, "Médio", 2.25),
     (2000, "Grande", 3.00),
 )
+
+# RN03 - Parte do frete que fica com a RITA
+TAXA_RITA = 0.10  # 0.10 é o mesmo que 10%
 
 # RN04 - Tabela de urgência: (carga, prioridade, aviso para o agricultor)
 PRIORIDADES = (
@@ -23,6 +17,11 @@ PRIORIDADES = (
     ("outro", "Baixa", "Acompanhe a data de escoamento."),
 )
 
+# RN05 - Peso máximo que um pedido pode ter
+CAPACIDADE_MAXIMA = 2000  # em quilos (o caminhão leva até 2 toneladas)
+
+# Cargas que podem ser escolhidas no cadastro
+TIPOS_CARGA = ("hortaliças", "frutas", "mandioca", "grãos", "outro")
 
 def definir_veiculo(peso):
     """RN01: olha o peso e escolhe o veículo e o preço por km."""
