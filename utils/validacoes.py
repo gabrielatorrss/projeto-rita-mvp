@@ -1,10 +1,8 @@
 from datetime import datetime
-
 from models.pedido_model import TIPOS_CARGA, CAPACIDADE_MAXIMA
 
 
 def ler_texto(mensagem):
-    """Texto obrigatório (não pode ficar vazio)."""
     while True:
         valor = input(mensagem).strip()
         if valor != "":
@@ -13,7 +11,6 @@ def ler_texto(mensagem):
 
 
 def ler_numero(mensagem, maximo=None):
-    """Número maior que zero (aceita vírgula). 'maximo' é opcional."""
     while True:
         try:
             valor = float(input(mensagem).replace(",", "."))
@@ -30,12 +27,10 @@ def ler_numero(mensagem, maximo=None):
 
 
 def ler_peso(mensagem):
-    """RN05: peso em kg, não pode passar da capacidade do caminhão."""
     return ler_numero(mensagem, CAPACIDADE_MAXIMA)
 
 
 def ler_inteiro(mensagem):
-    """Número inteiro (usado para escolher o ID)."""
     while True:
         try:
             return int(input(mensagem))
@@ -44,7 +39,6 @@ def ler_inteiro(mensagem):
 
 
 def ler_tipo_carga():
-    """Mostra as opções e devolve o tipo de carga escolhido."""
     print("Tipo de carga:")
     for numero, tipo in enumerate(TIPOS_CARGA, 1):
         print(f"  {numero} - {tipo}")
@@ -62,7 +56,6 @@ def ler_tipo_carga():
 
 
 def ler_data(mensagem):
-    """RN06: data no formato DD/MM/AAAA e não pode ser anterior a hoje."""
     while True:
         texto = input(mensagem).strip()
 
