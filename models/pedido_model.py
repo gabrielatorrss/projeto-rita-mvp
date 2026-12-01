@@ -1,20 +1,20 @@
-# RN05 - limite de carga
-CAPACIDADE_MAXIMA = 2000  # kg (caminhão de 2 t)
+# RN05 - Peso máximo que um pedido pode ter
+CAPACIDADE_MAXIMA = 2000  # em quilos (o caminhão leva até 2 toneladas)
 
-# RN03 - taxa da plataforma
-TAXA_RITA = 0.10  # 10% do frete
+# RN03 - Parte do frete que fica com a RITA
+TAXA_RITA = 0.10  # 0.10 é o mesmo que 10%
 
-# Tipos de carga aceitos
+# Cargas que podem ser escolhidas no cadastro
 TIPOS_CARGA = ("hortaliças", "frutas", "mandioca", "grãos", "outro")
 
-# RN01 - TUPLA com as faixas de peso: (peso máximo, veículo, valor por km)
+# RN01 - Tabela de veículos: (peso até, nome do veículo, preço por km)
 FAIXAS_VEICULO = (
     (500, "Pequeno", 1.50),
     (1500, "Médio", 2.25),
     (2000, "Grande", 3.00),
 )
 
-# RN04 - TUPLA com a prioridade de cada carga: (carga, prioridade, mensagem)
+# RN04 - Tabela de urgência: (carga, prioridade, aviso para o agricultor)
 PRIORIDADES = (
     ("hortaliças", "Alta", "Escoe o quanto antes."),
     ("frutas", "Alta", "Escoe o quanto antes."),
@@ -25,7 +25,7 @@ PRIORIDADES = (
 
 
 def definir_veiculo(peso):
-    """RN01: devolve (nome do veículo, valor por km) conforme o peso."""
+    """RN01: olha o peso e escolhe o veículo e o preço por km."""
     for limite, nome, valor_km in FAIXAS_VEICULO:
         if peso <= limite:
             return nome, valor_km
@@ -33,17 +33,17 @@ def definir_veiculo(peso):
 
 
 def calcular_frete(distancia, valor_km):
-    """RN02: frete = distância x valor por km."""
+    """RN02: calcula o frete (distância vezes o preço por km)."""
     return round(distancia * valor_km, 2)
 
 
 def calcular_taxa(frete):
-    """RN03: taxa da RITA = 10% do frete."""
+    """RN03: calcula a parte da RITA (10% do frete)."""
     return round(frete * TAXA_RITA, 2)
 
 
 def definir_prioridade(carga):
-    """RN04: devolve (prioridade, mensagem) conforme o tipo de carga."""
+    """RN04: olha o tipo de carga e informa a prioridade e o aviso."""
     for tipo, prioridade, mensagem in PRIORIDADES:
         if tipo == carga:
             return prioridade, mensagem
@@ -51,8 +51,8 @@ def definir_prioridade(carga):
 
 
 def calcular_pedido(pedido):
-    """Preenche no pedido: veículo, frete, taxa, prioridade e mensagem.
-    Use no cadastro e depois de cada atualização."""
+    """Junta todas as regras e completa o pedido com os resultados.
+    É usada ao cadastrar e ao atualizar um pedido."""
     veiculo, valor_km = definir_veiculo(pedido["peso_kg"])
     frete = calcular_frete(pedido["distancia_km"], valor_km)
     prioridade, mensagem = definir_prioridade(pedido["carga"])
